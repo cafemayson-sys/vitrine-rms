@@ -13,9 +13,10 @@ fetch("dados.json").then(r => r.json()).then(dados => {
   porId("hoje").dateTime = D.hoje;
   resumo();
   prepararMeses();
-  botoes("categorias", Object.keys(D.categorias), categoria, "radio", c => { categoria = c; calendario(); });
+  botoes("categorias", Object.keys(D.categorias), categoria, "radio", c => { categoria = c; calendario(); previa(); });
   escolhida = D.calendario[0].data;
   calendario();
+  previa();
   pace(0);
   buracos();
   ligarLista();
@@ -180,6 +181,32 @@ function detalhe() {
   };
 }
 
+function abrirNoite(data) {
+  escolhida = data;
+  indiceMes = mesesCalendario.indexOf(escolhida.slice(0,7));
+  calendario();
+  if (window.innerWidth <= 900) mostrarDetalhe();
+  else {
+    porId("tarifas").scrollIntoView({block:"start"});
+    document.querySelector('.noite[aria-pressed="true"]').focus({preventScroll:true});
+  }
+}
+
+function previa() {
+  const verbo = { subir: "sobe", baixar: "desce", manter: "mantém" };
+  porId("previa-cat").textContent = categoria;
+  porId("previa").innerHTML = D.calendario.slice(0, 14).map(n => {
+    const c = n.categorias[categoria];
+    const occ = c.vendidos / c.quartos;
+    const rotulo = `${fmt(n.data, { weekday: "long", day: "numeric", month: "long" })}: ${pct(occ)} vendido, preço ${verbo[c.acao]}, ${real(c.sugerido)}`;
+    return `<button type="button" class="previa-noite ${c.acao}" data-d="${n.data}" aria-label="${esc(rotulo)}">
+      <span class="previa-coluna"><span style="height:${Math.max(occ * 100, 3)}%"></span></span>
+      <span class="previa-dia">${dia(n.data).getDate()}</span>
+    </button>`;
+  }).join("");
+  porId("previa").querySelectorAll("button").forEach(b => b.onclick = () => abrirNoite(b.dataset.d));
+}
+
 function ligarLista() {
   const itens = [...porId("buracos").children];
   if (!D.buracos.length) return;
@@ -190,14 +217,7 @@ function ligarLista() {
     botao.setAttribute("aria-label", "Ver noite de " + fmt(D.buracos[i].data, { day:"numeric", month:"long" }));
     li.firstElementChild.append(botao);
     botao.onclick = () => {
-      escolhida = D.buracos[i].data;
-      indiceMes = mesesCalendario.indexOf(escolhida.slice(0,7));
-      calendario();
-      if (window.innerWidth <= 900) mostrarDetalhe();
-      else {
-        porId("tarifas").scrollIntoView({block:"start"});
-        document.querySelector('.noite[aria-pressed="true"]').focus({preventScroll:true});
-      }
+      abrirNoite(D.buracos[i].data);
     };
   });
   if (itens.length <= 4) return;

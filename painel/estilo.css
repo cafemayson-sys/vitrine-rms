@@ -29,7 +29,7 @@ nav a:hover,nav a[aria-current]{color:var(--verde);border-color:var(--verde)}
 .abertura{position:relative;padding:22px 0 17px}
 h1{font:450 clamp(25px,6.9vw,40px)/1.12 var(--titulo);color:#163f30}
 h1 em{display:block;color:#30674d}
-.gravura{background:no-repeat center/contain;mix-blend-mode:multiply;opacity:.87;display:none}
+
 .resumo{flex-wrap:wrap;gap:4px 13px;margin-top:12px;color:var(--cinza);font-size:12px}
 .resumo span:first-child{width:100%}
 .resumo b{color:var(--tinta);font-weight:700}
@@ -142,7 +142,7 @@ td:last-child{font-weight:700}
   .identidade small{font-size:12px}
   time{font-size:14px}
   .abertura{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:28px 0;gap:12px}
-  .gravura{display:block;height:100%}
+
   h1{font-size:clamp(25px,3.4vw,44px)}
   .resumo{font-size:13px}
   .categorias,.navegar{width:auto}
@@ -237,7 +237,22 @@ td:last-child{font-weight:700}
 }
 
 /* Ilustração incorporada para manter os três arquivos independentes. */
-.gravura{background-image:url("fachada.jpg")}
+
 
 .intro{max-width:56ch;margin:14px 0 16px;font-size:16px;line-height:1.55;color:var(--tinta)}
 @media (max-width:560px){.intro{font-size:15px;margin:10px 0 12px}}
+
+.previa{margin:18px 0 0;padding:14px 14px 12px;background:var(--branco);border:1px solid var(--linha);border-radius:14px}
+.previa figcaption{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.previa figcaption span{color:var(--cinza);font-size:13px}
+.previa-barras{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:10px}
+.previa-noite{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:6px;padding:2px 0}
+.previa-noite:hover .previa-coluna{border-color:var(--tinta)}
+.previa-coluna{position:relative;display:block;width:100%;height:84px;background:var(--suave);border:1px solid var(--linha);border-radius:5px;overflow:hidden}
+.previa-coluna span{position:absolute;left:0;right:0;bottom:0;background:var(--cinza);opacity:.55}
+.previa-noite.subir .previa-coluna span{background:var(--sobe);opacity:.85}
+.previa-noite.baixar .previa-coluna span{background:var(--desce);opacity:.85}
+.previa-dia{font-size:11px;color:var(--cinza)}
+.previa-legenda{margin-top:8px;font-size:12px;color:var(--cinza)}
+@media (min-width:600px){.previa{margin:0}.previa-coluna{height:96px}}
+.previa-legenda .subir{color:var(--sobe);font-weight:600}.previa-legenda .baixar{color:var(--desce);font-weight:600}
