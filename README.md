@@ -5,6 +5,8 @@ Noventa noites. Um preço por noite. Um motivo por preço.
 Um motor de revenue management feito do zero, com dados fictícios, de ponta a ponta: gera o histórico,
 lê a carteira, sugere o preço, explica o porquê e mede o efeito. Projeto de portfólio de Mayson Café.
 
+Painel no ar: https://cafemayson-sys.github.io/vitrine-rms/
+
 ![Painel no computador](prints/computador.png)
 
 ## Como rodar em 2 comandos
@@ -145,3 +147,7 @@ falta quarto. Subir preço em noite vazia não paga a conta. Um motor que promet
 
 Hotel, cidade, eventos, concorrentes e reservas são inventados. Nenhum dado real, nenhum nome real de hotel,
 operadora ou pessoa, nenhum segredo. O código foi escrito do zero para este projeto.
+
+## Licença
+
+MIT. Veja `LICENSE`.
