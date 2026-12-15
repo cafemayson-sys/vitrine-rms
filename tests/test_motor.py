@@ -73,4 +73,4 @@ def test_ajuste_somado_tem_limite():
 
 def test_motivos_sem_travessao():
     s = sugerir(noite(ocupacao=0.95, ocupacao_ano_anterior=0.5, concorrentes_esgotados=5, evento="Feira"), FAIXA)
-    assert all("—" not in m and "–" not in m for m in s.motivos)
+    assert all("\u2014" not in m and "\u2013" not in m for m in s.motivos)

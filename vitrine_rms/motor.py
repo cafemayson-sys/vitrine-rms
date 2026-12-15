@@ -51,6 +51,10 @@ def _pct(x: float) -> str:
     return f"{x * 100:.0f}%"
 
 
+def _quando(dias: int) -> str:
+    return "É hoje" if dias == 0 else "É amanhã" if dias == 1 else f"Faltam {dias} dias"
+
+
 def sugerir(noite: Noite, faixa: Faixa) -> Sugestao:
     ajuste = 0.0
     motivos: list[str] = []
@@ -66,7 +70,7 @@ def sugerir(noite: Noite, faixa: Faixa) -> Sugestao:
     elif noite.antecedencia <= 14 and occ < OCUPACAO_FRACA_PERTO:
         ajuste -= 0.10
         motivos.append(
-            f"Faltam {noite.antecedencia} dias e a ocupação está em {_pct(occ)}: preço desce 10% para destravar venda."
+            f"{_quando(noite.antecedencia)} e a ocupação está em {_pct(occ)}: preço desce 10% para destravar venda."
         )
     elif 14 < noite.antecedencia <= 45 and occ < OCUPACAO_FRACA_LONGE:
         ajuste -= 0.05

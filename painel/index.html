@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine RMS: 90 noites de preço com motivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <p class="assinatura">Hotel Quarenta, um hotel fictício de 40 quartos. Leitura da manhã de <span id="hoje"></span>.</p>
+  <h1><span>Noventa noites.</span> <span>Um preço por noite.</span> <span>Um motivo por preço.</span></h1>
+  <p class="resumo" id="resumo"></p>
+</header>
+
+<main>
+  <section class="bloco calendario-bloco" aria-labelledby="t-cal">
+    <div class="cabeca">
+      <h2 id="t-cal">Calendário</h2>
+      <div class="categorias" role="radiogroup" aria-label="Categoria" id="categorias"></div>
+    </div>
+    <p class="legenda">A cor sobe com a ocupação de hoje. O número é o preço sugerido. Toque numa noite para ver o motivo.</p>
+    <div class="cal-e-detalhe">
+      <div class="calendario" id="calendario"></div>
+      <aside class="detalhe" id="detalhe" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-pace">
+    <div class="cabeca">
+      <h2 id="t-pace">Pace contra o ano anterior</h2>
+      <div class="categorias" role="tablist" aria-label="Mês" id="meses"></div>
+    </div>
+    <p class="legenda" id="pace-texto"></p>
+    <div id="pace" class="pace"></div>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-buracos">
+    <h2 id="t-buracos">Buracos das próximas três semanas</h2>
+    <p class="legenda">Noite abaixo de 50% de ocupação, ou mais de 10 pontos atrás do ano anterior na mesma antecedência.</p>
+    <ol class="buracos" id="buracos"></ol>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-sim">
+    <h2 id="t-sim">Antes e depois</h2>
+    <div class="sim" id="sim"></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Projeto de portfólio de Mayson Café. Dados sintéticos, gerados por semente. Método, testes e limites no README.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
