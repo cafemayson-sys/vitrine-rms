@@ -6,61 +6,83 @@
 <title>Vitrine RMS: 90 noites de preço com motivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,450;0,6..72,550;1,6..72,450&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header class="topo">
-  <p class="assinatura">Hotel Quarenta, um hotel fictício de 40 quartos. Leitura da manhã de <span id="hoje"></span>.</p>
-  <h1><span>Noventa noites.</span> <span>Um preço por noite.</span> <span>Um motivo por preço.</span></h1>
-  <p class="intro">Hotel ganha mais quando cobra o preço certo em cada noite: mais caro quando a procura é alta, mais barato quando sobra quarto. Este painel faz essa conta para as próximas 90 noites e explica cada sugestão em português.</p>
-  <p class="resumo" id="resumo"></p>
+<a class="salto" href="#tarifas">Ir ao calendário</a>
+<header>
+  <div class="barra-topo largura">
+    <div class="identidade">
+      <span class="selo" aria-hidden="true">40</span>
+      <div>Hotel Quarenta<small>Hotel fictício de 40 quartos</small></div>
+    </div>
+    <nav aria-label="Seções do painel">
+      <a href="#tarifas" aria-current="location">Tarifas</a>
+      <a href="#vendas">Vendas</a>
+      <a href="#atencao">Atenção</a>
+      <a href="#receita">Receita</a>
+    </nav>
+    <time id="hoje"></time>
+  </div>
+  <div class="capa">
+    <div class="largura abertura">
+      <div>
+        <h1><span>Noventa noites.</span> Um preço por noite. <em>Um motivo por preço.</em></h1>
+        <p class="intro">Hotel ganha mais quando cobra o preço certo em cada noite: mais caro quando a procura é alta, mais barato quando sobra quarto. Este painel faz essa conta e explica cada sugestão em português.</p>
+        <p class="resumo" id="resumo" role="status">Carregando tarifas...</p>
+      </div>
+      <div class="gravura" aria-hidden="true"></div>
+    </div>
+  </div>
 </header>
-
-<main>
-  <section class="bloco calendario-bloco" aria-labelledby="t-cal">
-    <div class="cabeca">
-      <h2 id="t-cal">Preço sugerido para cada noite</h2>
-      <div class="categorias" role="radiogroup" aria-label="Categoria" id="categorias"></div>
-    </div>
-    <div class="como-ler" aria-label="Como ler o calendário">
-      <span class="item"><span class="mini"><span class="mini-enche" style="height:30%"></span></span>pouco vendido</span>
-      <span class="item"><span class="mini"><span class="mini-enche" style="height:85%"></span></span>quase lotado</span>
-      <span class="item"><i class="ponto sobe"></i>preço sobe</span>
-      <span class="item"><i class="ponto desce"></i>preço desce</span>
-      <span class="item"><span class="mini contorno"></span>feriado ou evento</span>
-    </div>
-    <p class="legenda">A parte colorida de cada dia mostra quanto do hotel já está vendido. O número é o preço sugerido, em reais, para o tipo de quarto escolhido. Toque numa noite para ler o motivo.</p>
-    <div class="cal-e-detalhe">
+<main class="largura">
+  <section id="tarifas" aria-labelledby="t-cal">
+    <h2 id="t-cal" class="sr">Tarifas por noite</h2>
+    <div class="agenda">
+      <div class="cabeca">
+        <div class="navegar">
+          <button id="anterior" aria-label="Mês anterior"></button>
+          <div class="titulo-mes"><h3 id="periodo" aria-live="polite"></h3><span>Tarifas em reais</span></div>
+          <button id="proximo" aria-label="Próximo mês"></button>
+        </div>
+        <div class="categorias" role="radiogroup" aria-label="Categoria" id="categorias"></div>
+      </div>
+      <div class="como-ler" aria-label="Como ler o calendário">
+        <span class="subir">Subir</span><span class="manter">Manter</span><span class="baixar">Baixar</span><span class="evento">Evento ou feriado</span>
+      </div>
       <div class="calendario" id="calendario"></div>
-      <aside class="detalhe" id="detalhe" aria-live="polite"></aside>
+      <p class="dica">A barra indica a ocupação da categoria. Selecione uma noite para ver o motivo.</p>
     </div>
+    <aside class="detalhe" id="detalhe" tabindex="-1" aria-live="polite"></aside>
   </section>
 
-  <section class="bloco" aria-labelledby="t-pace">
+  <section class="bloco" id="vendas" aria-labelledby="t-pace">
     <div class="cabeca">
-      <h2 id="t-pace">Ritmo de vendas contra o ano passado</h2>
+      <h2 id="t-pace">Ritmo de vendas</h2>
       <div class="categorias" role="tablist" aria-label="Mês" id="meses"></div>
     </div>
     <p class="legenda" id="pace-texto"></p>
     <div id="pace" class="pace"></div>
   </section>
 
-  <section class="bloco" aria-labelledby="t-buracos">
-    <h2 id="t-buracos">Noites fracas das próximas três semanas</h2>
-    <p class="legenda">Noites com menos da metade do hotel vendida, ou bem atrás do que já estava vendido no ano passado a esta altura. São as que pedem atenção primeiro.</p>
+  <section class="bloco" id="atencao" aria-labelledby="t-buracos">
+    <h2 id="t-buracos">Noites que pedem atenção</h2>
+    <p class="legenda">Nas próximas três semanas, estas noites têm ocupação abaixo de 50% ou vendas bem menores que no mesmo período do ano passado. O traço indica a ocupação do ano passado.</p>
     <ol class="buracos" id="buracos"></ol>
+    <button id="mais" class="secundario" hidden></button>
   </section>
 
-  <section class="bloco" aria-labelledby="t-sim">
-    <h2 id="t-sim">Quanto rende seguir as sugestões</h2>
+  <section class="bloco" id="receita" aria-labelledby="t-sim">
+    <h2 id="t-sim">Simulação de receita</h2>
     <div class="sim" id="sim"></div>
   </section>
 </main>
 
-<footer class="rodape">
+<footer class="rodape largura">
   <p>Projeto de portfólio de Mayson Café. Dados sintéticos, gerados por semente. Método, testes e limites no README.</p>
 </footer>
 <script src="app.js"></script>
 </body>
 </html>
+
