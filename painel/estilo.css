@@ -29,7 +29,17 @@ h1 {
   margin: 14px 0 18px;
 }
 h1 span { display: block; }
-.resumo { font-size: 18px; max-width: 62ch; }
+.intro { font-size: 20px; line-height: 1.5; max-width: 58ch; margin-bottom: 14px; }
+.resumo { font-size: 16px; color: var(--apoio); max-width: 66ch; }
+.resumo b { color: var(--tinta); }
+.como-ler { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; font-size: 14px; }
+.como-ler .item { display: inline-flex; align-items: center; gap: 8px; }
+.mini { position: relative; overflow: hidden; width: 20px; height: 24px; border: 1px solid var(--regua); border-radius: 4px; background: var(--cartao); }
+.mini-enche { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ameixa); opacity: .35; }
+.mini.contorno { border-color: var(--ameixa); }
+.ponto { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.ponto.sobe { background: var(--sobe); }
+.ponto.desce { background: var(--desce); }
 .resumo b { font-weight: 600; }
 
 .bloco { padding: 36px 0; border-top: 1px solid var(--regua); }
@@ -141,7 +151,11 @@ h2 { font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
 @media (max-width: 560px) {
   .topo, main, .rodape { padding-left: 14px; padding-right: 14px; }
   .topo { padding-top: 28px; }
-  .resumo { font-size: 16px; }
+  .intro { font-size: 17px; }
+  .resumo { font-size: 15px; }
+  .como-ler { gap: 8px 16px; font-size: 13px; }
+  .sim table { font-size: 14px; }
+  .sim th { font-size: 13px; }
   h2 { font-size: 24px; }
   .calendario { gap: 3px; }
   .noite { min-height: 58px; padding: 4px; border-radius: 5px; }

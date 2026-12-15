@@ -86,10 +86,10 @@ motivo também.
 
 Exemplo real do painel, Standard no Natal:
 
-> Ocupação em 71%: demanda firme, preço sobe 8%.
-> Pace 70% acima do ano anterior na mesma antecedência: preço sobe 5%.
+> 71% dos quartos já vendidos: procura firme, preço sobe 8%.
+> Vendas 70% à frente do ano passado nesta mesma altura: preço sobe 5%.
 > 5 de 5 concorrentes esgotados: quem ainda procura quarto paga mais, preço sobe 10%.
-> Travado no teto da categoria (R$ 560).
+> Parou no preço máximo definido pelo dono (R$ 560).
 
 ## Decisões de arquitetura
 

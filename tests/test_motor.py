@@ -18,13 +18,13 @@ def test_deterministico():
 
 def test_sem_sinal_mantem_preco():
     s = sugerir(noite(), FAIXA)
-    assert s.acao == "manter" and s.preco == 400 and s.motivos == ["Nenhum sinal forte: preço mantido."]
+    assert s.acao == "manter" and s.preco == 400 and s.motivos == ["Nada fora do normal: preço mantido."]
 
 
 def test_ocupacao_alta_sobe():
     s = sugerir(noite(ocupacao=0.9, ocupacao_ano_anterior=0.9), FAIXA)
     assert s.acao == "subir" and s.preco == 460
-    assert "Ocupação em 90%" in s.motivos[0]
+    assert "90% dos quartos já vendidos" in s.motivos[0]
 
 
 def test_perto_e_vazio_desce():
@@ -45,7 +45,7 @@ def test_pace_abaixo_desce_e_acima_sobe():
 
 def test_pace_ignora_base_pequena_demais():
     s = sugerir(noite(ocupacao=0.30, ocupacao_ano_anterior=0.05, antecedencia=80), FAIXA)
-    assert not any("Pace" in m for m in s.motivos)
+    assert not any("ano passado" in m for m in s.motivos)
 
 
 def test_mercado_esgotado_sobe():
@@ -60,9 +60,9 @@ def test_evento_entra_no_motivo():
 
 def test_teto_e_piso_do_dono_mandam():
     alto = sugerir(noite(preco_atual=580, ocupacao=0.95, evento="Feira", concorrentes_esgotados=5), FAIXA)
-    assert alto.preco == 600 and "teto" in alto.motivos[-1]
+    assert alto.preco == 600 and "máximo" in alto.motivos[-1]
     baixo = sugerir(noite(preco_atual=210, ocupacao=0.1, ocupacao_ano_anterior=0.5, antecedencia=3), FAIXA)
-    assert baixo.preco == 200 and "piso" in baixo.motivos[-1]
+    assert baixo.preco == 200 and "mínimo" in baixo.motivos[-1]
 
 
 def test_ajuste_somado_tem_limite():

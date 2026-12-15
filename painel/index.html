@@ -13,16 +13,24 @@
 <header class="topo">
   <p class="assinatura">Hotel Quarenta, um hotel fictício de 40 quartos. Leitura da manhã de <span id="hoje"></span>.</p>
   <h1><span>Noventa noites.</span> <span>Um preço por noite.</span> <span>Um motivo por preço.</span></h1>
+  <p class="intro">Hotel ganha mais quando cobra o preço certo em cada noite: mais caro quando a procura é alta, mais barato quando sobra quarto. Este painel faz essa conta para as próximas 90 noites e explica cada sugestão em português.</p>
   <p class="resumo" id="resumo"></p>
 </header>
 
 <main>
   <section class="bloco calendario-bloco" aria-labelledby="t-cal">
     <div class="cabeca">
-      <h2 id="t-cal">Calendário</h2>
+      <h2 id="t-cal">Preço sugerido para cada noite</h2>
       <div class="categorias" role="radiogroup" aria-label="Categoria" id="categorias"></div>
     </div>
-    <p class="legenda">A cor sobe com a ocupação de hoje. O número é o preço sugerido. Toque numa noite para ver o motivo.</p>
+    <div class="como-ler" aria-label="Como ler o calendário">
+      <span class="item"><span class="mini"><span class="mini-enche" style="height:30%"></span></span>pouco vendido</span>
+      <span class="item"><span class="mini"><span class="mini-enche" style="height:85%"></span></span>quase lotado</span>
+      <span class="item"><i class="ponto sobe"></i>preço sobe</span>
+      <span class="item"><i class="ponto desce"></i>preço desce</span>
+      <span class="item"><span class="mini contorno"></span>feriado ou evento</span>
+    </div>
+    <p class="legenda">A parte colorida de cada dia mostra quanto do hotel já está vendido. O número é o preço sugerido, em reais, para o tipo de quarto escolhido. Toque numa noite para ler o motivo.</p>
     <div class="cal-e-detalhe">
       <div class="calendario" id="calendario"></div>
       <aside class="detalhe" id="detalhe" aria-live="polite"></aside>
@@ -31,7 +39,7 @@
 
   <section class="bloco" aria-labelledby="t-pace">
     <div class="cabeca">
-      <h2 id="t-pace">Pace contra o ano anterior</h2>
+      <h2 id="t-pace">Ritmo de vendas contra o ano passado</h2>
       <div class="categorias" role="tablist" aria-label="Mês" id="meses"></div>
     </div>
     <p class="legenda" id="pace-texto"></p>
@@ -39,13 +47,13 @@
   </section>
 
   <section class="bloco" aria-labelledby="t-buracos">
-    <h2 id="t-buracos">Buracos das próximas três semanas</h2>
-    <p class="legenda">Noite abaixo de 50% de ocupação, ou mais de 10 pontos atrás do ano anterior na mesma antecedência.</p>
+    <h2 id="t-buracos">Noites fracas das próximas três semanas</h2>
+    <p class="legenda">Noites com menos da metade do hotel vendida, ou bem atrás do que já estava vendido no ano passado a esta altura. São as que pedem atenção primeiro.</p>
     <ol class="buracos" id="buracos"></ol>
   </section>
 
   <section class="bloco" aria-labelledby="t-sim">
-    <h2 id="t-sim">Antes e depois</h2>
+    <h2 id="t-sim">Quanto rende seguir as sugestões</h2>
     <div class="sim" id="sim"></div>
   </section>
 </main>

@@ -1,4 +1,4 @@
-const real = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
+const real = v => "R$\u00a0" + Math.round(v).toLocaleString("pt-BR");
 const pct = v => Math.round(v * 100) + "%";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const dia = iso => new Date(iso + "T12:00:00");
@@ -31,9 +31,9 @@ function resumo() {
   }
   const total = D.calendario.length * 3;
   document.getElementById("resumo").innerHTML =
-    `A carteira tem <b>${vendidos.toLocaleString("pt-BR")} quartos-noite</b> vendidos para as próximas 90 noites, ` +
-    `${pct(vendidos / (D.quartos * D.calendario.length))} da capacidade. O motor olhou ${total} combinações de noite e categoria: ` +
-    `sobe o preço em <b>${sobe}</b>, desce em <b>${desce}</b> e mantém em ${total - sobe - desce}.`;
+    `Hoje o hotel já tem ${pct(vendidos / (D.quartos * D.calendario.length))} dos quartos das próximas 90 noites vendidos. ` +
+    `Olhando noite a noite e tipo de quarto a tipo de quarto (${total} casos), o sistema sugere ` +
+    `<b>subir o preço em ${sobe}</b>, <b>baixar em ${desce}</b> e manter em ${total - sobe - desce}.`;
 }
 
 function botoes(id, nomes, ativo, papel, aoEscolher) {
@@ -92,12 +92,12 @@ function detalhe() {
       ? `<b>${real(c.sugerido)}</b>`
       : `<s>${real(c.atual)}</s><b class="${c.acao}">${real(c.sugerido)}</b>`;
     return `<div class="cat"><div class="cat-linha"><span class="cat-nome">${esc(nome)}</span><span class="cat-preco">${preco}</span></div>` +
-      `<p class="vend">${c.vendidos} de ${c.quartos} vendidos hoje. No ano anterior, nesta antecedência: ${c.vendidos_ano_anterior}.</p>` +
+      `<p class="vend">${c.vendidos} de ${c.quartos} quartos vendidos. No ano passado, a esta altura: ${c.vendidos_ano_anterior}.</p>` +
       `<ul>${c.motivos.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>`;
   }).join("");
   document.getElementById("detalhe").innerHTML =
     `<h3>${fmt(n.data, { weekday: "long", day: "numeric", month: "long" })}</h3>` +
-    `<p class="sub">${n.antecedencia === 0 ? "É hoje." : n.antecedencia === 1 ? "É amanhã." : `Faltam ${n.antecedencia} dias.`} Hotel com ${pct(n.ocupacao)} vendido, contra ${pct(n.ocupacao_ano_anterior)} no ano anterior.</p>` +
+    `<p class="sub">${n.antecedencia === 0 ? "É hoje." : n.antecedencia === 1 ? "É amanhã." : `Faltam ${n.antecedencia} dias.`} O hotel tem ${pct(n.ocupacao)} vendido para esta noite. No ano passado, a esta altura, tinha ${pct(n.ocupacao_ano_anterior)}.</p>` +
     (tags ? `<div class="tags">${tags}</div>` : "") + cats + `<p class="mercado">${mercado}</p>` +
     `<button type="button" class="voltar" id="voltar">Voltar ao calendário</button>`;
   document.getElementById("voltar").addEventListener("click", () => {
@@ -129,14 +129,15 @@ function pace(i) {
   document.getElementById("pace").innerHTML =
     `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva de pace de ${nomes[i]}">${grade}${marcaHoje}` +
     `<polyline class="ly" points="${linha(p.ano_anterior)}"/><polyline class="ty" points="${linha(p.este_ano)}"/></svg>` +
-    `<div class="chave"><span><i></i>Este ano, até hoje</span><span><i class="ly"></i>Ano anterior</span></div>`;
+    `<div class="chave"><span><i></i>Este ano, até hoje</span><span><i class="ly"></i>Ano passado</span></div>`;
   const j = p.recuos.indexOf(Math.max(hoje, 0));
   const agora = p.este_ano[j], antes = p.ano_anterior[j];
   const dif = (agora - antes) / antes;
   document.getElementById("pace-texto").textContent =
-    `Quartos-noite na carteira de ${nomes[i]}, contados a cada dia antes do mês começar. ` +
-    `Hoje são ${agora}, contra ${antes} no ano anterior na mesma antecedência: ${dif >= 0 ? "+" : ""}${Math.round(dif * 100)}%. ` +
-    `Capacidade do mês: ${p.capacidade}.`;
+    `Quantas diárias de ${nomes[i]} já estavam vendidas a cada dia antes de o mês começar. ` +
+    `Linha cheia acima da tracejada quer dizer que este ano vende mais rápido. ` +
+    `Hoje são ${agora} diárias vendidas, contra ${antes} no ano passado na mesma data: ${dif >= 0 ? "+" : ""}${Math.round(dif * 100)}%. ` +
+    `O mês inteiro tem ${p.capacidade} diárias para vender.`;
 }
 
 function buracos() {
@@ -152,7 +153,7 @@ function buracos() {
     return `<li><span><b>${fmt(b.data, { weekday: "short", day: "numeric", month: "short" })}</b><br><span class="info">${b.antecedencia === 1 ? "amanhã" : `faltam ${b.antecedencia} dias`}</span></span>` +
       `<span><span class="barra" role="img" aria-label="${pct(b.ocupacao)} vendido, ano anterior ${pct(b.ocupacao_ano_anterior)}">` +
       `<span style="width:${b.ocupacao * 100}%"></span><em style="left:${b.ocupacao_ano_anterior * 100}%"></em></span>` +
-      `<span class="info">${pct(b.ocupacao)} vendido, traço no ano anterior (${pct(b.ocupacao_ano_anterior)}). ${b.livres} quartos livres.</span></span>` +
+      `<span class="info">${pct(b.ocupacao)} vendido. O traço marca o ano passado (${pct(b.ocupacao_ano_anterior)}). ${b.livres} quartos livres.</span></span>` +
       `<span class="acao">${acao}<span class="info">${esc(motivo)}</span></span></li>`;
   }).join("");
 }
@@ -163,13 +164,15 @@ function simulacao() {
   const ganho = (central.depois - central.antes) / (central.antes + s.receita_na_carteira);
   const linhas = s.cenarios.map(c => {
     const d = c.depois - c.antes;
-    return `<tr><td>${c.elasticidade.toLocaleString("pt-BR", { minimumFractionDigits: 1 })}</td><td>${real(c.antes)}</td><td>${real(c.depois)}</td>` +
-      `<td class="${d >= 0 ? "pos" : "neg"}">${d >= 0 ? "+" : ""}${real(d).replace("R$ -", "-R$ ")}</td></tr>`;
+    const nome = { 0.6: "Pouco", 1: "Médio", 1.4: "Muito" }[c.elasticidade];
+    return `<tr><td>${nome}</td><td>${real(c.antes)}</td><td>${real(c.depois)}</td>` +
+      `<td class="${d >= 0 ? "pos" : "neg"}">${d >= 0 ? "+" : ""}${real(d).replace("R$\u00a0-", "-R$\u00a0")}</td></tr>`;
   }).join("");
   document.getElementById("sim").innerHTML =
-    `<div><p class="veredito">Aplicar as sugestões rende ${(ganho * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% a mais na receita das 90 noites. Pequeno. É o que o número diz.</p>` +
-    `<p class="metodo">Método: a carteira já vendida (${real(s.receita_na_carteira)}) não muda. O que falta vender segue o ritmo do ano anterior ` +
-    `na mesma antecedência, limitado pelos quartos livres. Depois, a procura reage ao preço sugerido pela elasticidade. ` +
-    `Elasticidade é hipótese, não medição: por isso a tabela mostra três.</p></div>` +
-    `<table><thead><tr><th>Elasticidade</th><th>Antes</th><th>Depois</th><th>Diferença</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    `<div><p class="veredito">Seguir as sugestões rende ${(ganho * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% a mais na receita das 90 noites. Pequeno. É o que o número diz.</p>` +
+    `<p class="metodo">Como a conta é feita: o que já foi vendido (${real(s.receita_na_carteira)}) não muda. O que falta vender segue o ritmo do ano passado, ` +
+    `até acabar o quarto livre. Preço mais alto, menos gente compra; preço mais baixo, mais gente compra. ` +
+    `Quanto isso pesa ninguém sabe ao certo, por isso a tabela mostra três hipóteses. O ganho é pequeno porque poucas noites ` +
+    `chegam perto de lotar, e preço só rende muito quando falta quarto.</p></div>` +
+    `<table><thead><tr><th>Quanto o hóspede liga para preço</th><th>Sem o sistema</th><th>Com o sistema</th><th>Diferença</th></tr></thead><tbody>${linhas}</tbody></table>`;
 }
